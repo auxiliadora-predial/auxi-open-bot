@@ -38,7 +38,7 @@ jobs:
     name: Save the APK on a draft GitHub release
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     environment: release-android
     # Two runs for one version must not change the same release at the same time.
     concurrency:

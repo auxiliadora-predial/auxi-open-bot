@@ -24,7 +24,7 @@ jobs:
   home-install-update:
     name: Windows home install update
     runs-on: windows-2025
-    timeout-minutes: 40
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
       # The earlier version is the one that the reporters updated from. The app of the second

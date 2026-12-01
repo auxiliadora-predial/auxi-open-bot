@@ -117,7 +117,7 @@ jobs:
     needs: detect
     if: ${{ !cancelled() && (needs.detect.result != 'success' || needs.detect.outputs.code == 'true' || needs.detect.outputs.docs == 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     env:
       CODE: ${{ needs.detect.result != 'success' || needs.detect.outputs.code == 'true' }}
     steps:
@@ -193,7 +193,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.desktop == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

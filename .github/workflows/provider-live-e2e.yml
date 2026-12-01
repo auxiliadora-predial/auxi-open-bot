@@ -31,7 +31,7 @@ jobs:
     name: Real provider turns
     if: github.repository == 'nightly-labs/openbot'
     runs-on: [self-hosted, macOS]
-    timeout-minutes: 30
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       contents: read
     steps:

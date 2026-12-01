@@ -137,7 +137,7 @@ jobs:
     name: Check Host signing keychain
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'host-signing'
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     environment: release
     permissions:
       contents: read
@@ -200,7 +200,7 @@ jobs:
     name: Check Windows Artifact Signing
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'windows-signing'
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     environment: release
     permissions:
       contents: read
@@ -269,7 +269,7 @@ jobs:
     needs: validate
     if: github.event_name == 'push'
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       contents: read
     env:
@@ -299,7 +299,7 @@ jobs:
     needs: validate
     if: github.event_name == 'push'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     strategy:
       fail-fast: false
       matrix:
@@ -602,7 +602,7 @@ jobs:
     name: Build ${{ github.event_name == 'push' && 'signed' || 'unsigned' }} Windows x64 release
     needs: validate
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     # This job reads no secrets. The environment limits a tag build to tags, and the Azure federated
     # credential trusts only this environment, so a dry run has no environment and stays unsigned.
     environment: ${{ github.event_name == 'push' && 'release' || '' }}
@@ -787,7 +787,7 @@ jobs:
             runner: ubuntu-24.04-arm
             suffix: linux-arm64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     # These jobs read no secrets. The environment limits a tag build to tags; a dry run has none.
     environment: ${{ github.event_name == 'push' && 'release' || '' }}
     permissions:
@@ -968,7 +968,7 @@ jobs:
             suffix: linux-arm64
             platform: linux/arm64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 25
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     environment: ${{ github.event_name == 'push' && 'release' || '' }}
     permissions:
       contents: read
@@ -1209,7 +1209,7 @@ jobs:
     needs: [validate, publish]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     environment: cloudflare-production
     permissions:
       contents: read
@@ -1246,7 +1246,7 @@ jobs:
     needs: [validate, docker, publish]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       attestations: write
       id-token: write

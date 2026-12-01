@@ -42,7 +42,7 @@ jobs:
     name: Upgrade from ${{ matrix.label }}
     if: github.repository == 'nightly-labs/openbot'
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       contents: read
     strategy:
@@ -106,7 +106,7 @@ jobs:
     name: Upgrade a large database
     if: github.repository == 'nightly-labs/openbot'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       contents: read
     steps:

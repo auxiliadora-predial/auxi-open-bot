@@ -63,7 +63,7 @@ jobs:
     name: ${{ inputs.action }} (${{ inputs.platform }}, ${{ inputs.channel }})
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/mobile-hotfix/')
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     environment: release-mobile-ota
     permissions:
       contents: read

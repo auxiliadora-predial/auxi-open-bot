@@ -154,7 +154,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.should_build == 'true'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 75
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       attestations: write
       contents: read
@@ -477,7 +477,7 @@ jobs:
     needs: [prepare, publish]
     if: always() && needs.prepare.result == 'success' && (needs.publish.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.verify_only == true && needs.prepare.outputs.release_exists == 'true'))
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
     permissions:
       contents: read
     strategy:

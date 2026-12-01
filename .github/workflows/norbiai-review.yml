@@ -103,7 +103,7 @@ jobs:
     needs: authorize
     runs-on: [self-hosted]
     # 15 minutes for the review, and the steps around it.
-    timeout-minutes: 20
+    timeout-minutes: ${{ fromJSON(vars.JOB_TIMEOUT_MINUTES || '20') }}
 
     permissions:
       contents: read
